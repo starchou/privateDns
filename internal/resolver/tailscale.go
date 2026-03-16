@@ -8,7 +8,7 @@ import (
 
 	"github.com/miekg/dns"
 
-	"fundayDns/internal/tailscale"
+	"github.com/starchou/privateDns/internal/tailscale"
 )
 
 // TailscaleResolver 查 Tailscale syncer，将机器名解析为 Tailscale IP

@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"fundayDns/internal/resolver"
+	"github.com/starchou/privateDns/internal/resolver"
 )
 
 // ===========================

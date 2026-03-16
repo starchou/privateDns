@@ -8,8 +8,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"fundayDns/internal/model"
-	"fundayDns/internal/store"
+	"github.com/starchou/privateDns/internal/model"
+	"github.com/starchou/privateDns/internal/store"
 )
 
 func newTestStore(t *testing.T) *store.SQLiteStore {

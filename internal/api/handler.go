@@ -8,10 +8,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"fundayDns/internal/cache"
-	"fundayDns/internal/model"
-	"fundayDns/internal/store"
-	"fundayDns/internal/tailscale"
+	"github.com/starchou/privateDns/internal/cache"
+	"github.com/starchou/privateDns/internal/model"
+	"github.com/starchou/privateDns/internal/store"
+	"github.com/starchou/privateDns/internal/tailscale"
 )
 
 // Server HTTP Admin API 服务

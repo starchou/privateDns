@@ -1,4 +1,4 @@
-// fundayDns — 智能内网 DNS 服务器
+// github.com/starchou/privateDns — 智能内网 DNS 服务器
 // 架构：ChainResolver 消除所有分支判断，数据源顺序即决策逻辑
 package main
 
@@ -10,13 +10,13 @@ import (
 	"os/signal"
 	"syscall"
 
-	"fundayDns/internal/api"
-	"fundayDns/internal/cache"
-	"fundayDns/internal/config"
-	dnsserver "fundayDns/internal/dns"
-	"fundayDns/internal/resolver"
-	"fundayDns/internal/store"
-	"fundayDns/internal/tailscale"
+	"github.com/starchou/privateDns/internal/api"
+	"github.com/starchou/privateDns/internal/cache"
+	"github.com/starchou/privateDns/internal/config"
+	dnsserver "github.com/starchou/privateDns/internal/dns"
+	"github.com/starchou/privateDns/internal/resolver"
+	"github.com/starchou/privateDns/internal/store"
+	"github.com/starchou/privateDns/internal/tailscale"
 )
 
 func main() {
@@ -71,7 +71,7 @@ func main() {
 		}
 	}()
 
-	log.Printf("fundayDns started — dns=%s http=%s", cfg.DNS.Listen, cfg.HTTP.Listen)
+	log.Printf("github.com/starchou/privateDns started — dns=%s http=%s", cfg.DNS.Listen, cfg.HTTP.Listen)
 	<-ctx.Done()
 
 	log.Println("shutting down...")

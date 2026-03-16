@@ -1,7 +1,7 @@
 // Package store 持久层接口
 package store
 
-import "fundayDns/internal/model"
+import "github.com/starchou/privateDns/internal/model"
 
 // RecordStore DNS 记录存储接口
 // 依赖此接口而非具体实现，便于测试替换

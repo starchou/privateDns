@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"fundayDns/internal/model"
+	"github.com/starchou/privateDns/internal/model"
 )
 
 // Syncer 维护 Tailscale 节点缓存，后台定期刷新

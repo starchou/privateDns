@@ -8,8 +8,8 @@ import (
 
 	"github.com/miekg/dns"
 
-	"fundayDns/internal/cache"
-	"fundayDns/internal/resolver"
+	"github.com/starchou/privateDns/internal/cache"
+	"github.com/starchou/privateDns/internal/resolver"
 )
 
 // Server UDP DNS 服务器

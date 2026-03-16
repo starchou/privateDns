@@ -7,8 +7,8 @@ import (
 
 	"github.com/miekg/dns"
 
-	"fundayDns/internal/model"
-	"fundayDns/internal/store"
+	"github.com/starchou/privateDns/internal/model"
+	"github.com/starchou/privateDns/internal/store"
 )
 
 // CustomResolver 从 RecordStore 解析自定义 DNS 记录

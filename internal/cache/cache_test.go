@@ -7,7 +7,7 @@ import (
 	"github.com/miekg/dns"
 	"github.com/stretchr/testify/assert"
 
-	"fundayDns/internal/cache"
+	"github.com/starchou/privateDns/internal/cache"
 )
 
 func newMsg(name string) *dns.Msg {

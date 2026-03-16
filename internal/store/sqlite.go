@@ -5,7 +5,7 @@ import (
 	"database/sql"
 	"time"
 
-	"fundayDns/internal/model"
+	"github.com/starchou/privateDns/internal/model"
 
 	_ "modernc.org/sqlite"
 )

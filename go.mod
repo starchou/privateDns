@@ -1,4 +1,4 @@
-module fundayDns
+module github.com/starchou/privateDns
 
 go 1.23.7
 
