@@ -1,0 +1,32 @@
+# Binaries
+fundayDns
+privateDns
+*.exe
+*.out
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Config overrides (keep config.yaml template, ignore local overrides)
+config.local.yaml
+config.*.local.yaml
+
+# Go build artifacts
+/vendor/
+*.test
+*.prof
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
