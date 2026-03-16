@@ -12,34 +12,36 @@ import (
 	"github.com/starchou/privateDns/internal/resolver"
 )
 
-// Server UDP DNS 服务器
+// Server DNS 服务器，同时监听 UDP 和 TCP
 type Server struct {
 	listen string
 	cache  *cache.Cache
 	chain  *resolver.ChainResolver
-	srv    *dns.Server
+	udp    *dns.Server
+	tcp    *dns.Server
 }
 
-// New 创建 DNS 服务器
+// New 创建 DNS 服务器（UDP + TCP）
 func New(listen string, c *cache.Cache, chain *resolver.ChainResolver) *Server {
 	s := &Server{listen: listen, cache: c, chain: chain}
-	s.srv = &dns.Server{
-		Addr:    listen,
-		Net:     "udp",
-		Handler: s,
-	}
+	s.udp = &dns.Server{Addr: listen, Net: "udp", Handler: s}
+	s.tcp = &dns.Server{Addr: listen, Net: "tcp", Handler: s}
 	return s
 }
 
-// Start 启动 UDP 监听
+// Start 启动 UDP + TCP 监听，任意一个出错即返回
 func (s *Server) Start() error {
-	log.Printf("dns server listening on %s (udp)", s.listen)
-	return s.srv.ListenAndServe()
+	log.Printf("dns server listening on %s (udp+tcp)", s.listen)
+	errc := make(chan error, 2)
+	go func() { errc <- s.udp.ListenAndServe() }()
+	go func() { errc <- s.tcp.ListenAndServe() }()
+	return <-errc
 }
 
 // Stop 优雅关闭
 func (s *Server) Stop() {
-	_ = s.srv.Shutdown()
+	_ = s.udp.Shutdown()
+	_ = s.tcp.Shutdown()
 }
 
 // ServeDNS 实现 dns.Handler 接口

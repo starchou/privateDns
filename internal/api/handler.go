@@ -7,6 +7,7 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
+	"github.com/miekg/dns"
 
 	"github.com/starchou/privateDns/internal/cache"
 	"github.com/starchou/privateDns/internal/model"
@@ -102,6 +103,7 @@ func (s *Server) createRecord(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, errResp(err))
 		return
 	}
+	r.Domain = dns.Fqdn(r.Domain) // 统一补齐 FQDN 尾点
 	r.Enabled = true
 	if err := s.store.Create(&r); err != nil {
 		c.JSON(http.StatusInternalServerError, errResp(err))
@@ -140,6 +142,7 @@ func (s *Server) updateRecord(c *gin.Context) {
 		return
 	}
 	r.ID = id
+	r.Domain = dns.Fqdn(r.Domain) // 统一补齐 FQDN 尾点
 	if err := s.store.Update(&r); err != nil {
 		c.JSON(http.StatusInternalServerError, errResp(err))
 		return
